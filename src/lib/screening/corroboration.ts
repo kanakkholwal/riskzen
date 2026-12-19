@@ -18,7 +18,7 @@ export function declaredEmployer(
 
 /**
  * Evidence about the profile from outside Crustdata. Decision (product): a profile that contradicts what the
- * customer declared is never used to discount a match; press confirmation is shown, not required.
+ * customer declared is never used to clear a match; press confirmation is shown, not required.
  */
 export function corroborate(
 	customer: Customer,

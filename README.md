@@ -28,9 +28,9 @@ The job, end to end:
 3. **Identity (Crustdata):** after a potential match, the customer is resolved to a real person with employer,
    career, education and location. For KYB, the company's directors and key managerial personnel (KMP) come from
    Crustdata company data, verified by a current role at the company and a location in its country.
-4. **Discounting:** a potential match is discounted as a false positive only on a hard contradiction (birth dates,
+4. **Clearing:** a potential match is cleared as a false positive only on a hard contradiction (birth dates,
    career age, entity type, or a long private career against a PEP entry with no birth date). Country alone never
-   discounts. Every reason links its source.
+   clears. Every reason links its source.
 5. **Adverse media:** Crustdata news and social search, each article fetched through Crustdata, tagged by MiniMax for
    the customer's role and legal stage, and weighted in code by stage, role, source tier and corroboration.
 6. **Customer Risk Rating (CRR):** Low, Medium, High or Prohibited under RBI KYC risk categorisation, with the
@@ -94,7 +94,7 @@ flowchart LR
   subgraph Pipeline[Screening pipeline, rules in code]
     Match[Name matching]
     Resolve[Identity resolution]
-    Decide[Discount on hard evidence]
+    Decide[Clear on hard evidence]
     Media[Adverse media weighting]
     Risk[CRR and KYB roll-up]
   end
@@ -134,7 +134,7 @@ flowchart LR
 
 - **Model:** MiniMax `minimax-m3` through the Vercel AI SDK (`@ai-sdk/minimax`), with structured output checked by
   zod. It tags each article's category, the customer's role and the legal stage with a verbatim quote, and drafts the
-  grounds section of the Principal Officer memo. It never scores, discounts, escalates or decides.
+  grounds section of the Principal Officer memo. It never scores, clears, escalates or decides.
 - **Crustdata calls:** person search (exact mode) and person enrich for identity; company identify and company enrich
   for KYB; web search for news and social posts; web fetch for each article's real publisher and text.
 - **State:** Cloudflare D1 through Drizzle. `entities` and `name_keys` hold the lists, `jobs` is the screening queue,
@@ -147,11 +147,11 @@ flowchart LR
 ## Approaches we tried
 
 - **Name matcher alone vs resolution first.** A plain list matcher worked as a recall stage but flooded the queue
-  (16 potential matches for one Sergey Ivanov). We kept it wide and added Crustdata identity resolution to discount
+  (16 potential matches for one Sergey Ivanov). We kept it wide and added Crustdata identity resolution to clear
   on evidence.
 - **LLM decides vs rules decide (considered, not built).** A model judging matches would give answers that cannot be
   explained or repeated in an audit. Rules decide; the model only tags articles and writes prose.
-- **Birth year from the first listed job.** It wrongly discounted Narendra Modi's PEP entry (his profile starts at
+- **Birth year from the first listed job.** It wrongly cleared Narendra Modi's PEP entry (his profile starts at
   Chief Minister in 2001). We now estimate age only from education start and use roles as an upper bound.
 - **Unwrapping Google redirect links vs Crustdata web fetch.** Crustdata returns news as Google redirect links, which
   hid the publisher. Unwrapping them ourselves meant calling Google, so we switched to Crustdata web fetch, which also
@@ -187,6 +187,6 @@ flowchart LR
 
 - Weights and thresholds are policy choices, not calibrated on a large labelled set.
 - PEP data covers India, the UK, the US, the UAE, Singapore and Russia.
-- Birth years from education are estimates; only gaps far outside estimate error discount a match.
+- Birth years from education are estimates; only gaps far outside estimate error clear a match.
 - Transaction screening only, not transaction monitoring.
 - Memos and risk ratings support a compliance officer; they are not regulatory filings or legal advice.

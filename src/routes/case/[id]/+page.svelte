@@ -44,11 +44,11 @@ const summary = $derived.by(() => {
 	const parts: string[] = [];
 	if (r.livePep) parts.push(`holds a politically exposed role (${r.livePep.title})`);
 	const open = r.decisions.length - ruledOut;
-	if (open) parts.push(`${open} list ${open === 1 ? 'match' : 'matches'} could not be discounted`);
+	if (open) parts.push(`${open} list ${open === 1 ? 'match' : 'matches'} could not be cleared`);
 	if (adverse.length)
 		parts.push(`${adverse.length} corroborated adverse media ${adverse.length === 1 ? 'item' : 'items'}`);
 	if (!parts.length)
-		return `All ${r.decisions.length} potential matches were discounted as false positives, with evidence.`;
+		return `All ${r.decisions.length} potential matches were cleared as false positives, with evidence.`;
 	return `Escalated because the customer ${parts.join(', ')}.`;
 });
 
@@ -142,7 +142,7 @@ function downloadMemo() {
 	</header>
 
 	<dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-		{#each [{ label: 'Potential matches', value: counts.alerts }, { label: 'Discounted (false positive)', value: counts.ruledOut }, { label: 'Open for L2 review', value: counts.open }, { label: 'Adverse media', value: counts.adverseMedia }] as stat}
+		{#each [{ label: 'Potential matches', value: counts.alerts }, { label: 'Cleared (false positive)', value: counts.ruledOut }, { label: 'Open for L2 review', value: counts.open }, { label: 'Adverse media', value: counts.adverseMedia }] as stat}
 			<div class="rounded-xl bg-card p-4">
 				<dt class="text-sm text-muted-foreground">{stat.label}</dt>
 				<dd class="text-3xl font-semibold tabular-nums">{stat.value}</dd>

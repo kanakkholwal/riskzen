@@ -39,7 +39,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 			<p class="text-xs text-muted-foreground">must be 100%: a miss is a false negative</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
-			<p class="text-sm text-muted-foreground">Labelled namesakes discounted</p>
+			<p class="text-sm text-muted-foreground">Labelled namesakes cleared</p>
 			<p
 				class="text-3xl font-semibold tabular-nums"
 				class:text-destructive={m.labelledNamesakes.pass < m.labelledNamesakes.total}
@@ -49,7 +49,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 			<p class="text-xs text-muted-foreground">known errors, such as Vijay Shekhar Sharma vs PEP Vijay Sharma</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
-			<p class="text-sm text-muted-foreground">All namesake hits discounted</p>
+			<p class="text-sm text-muted-foreground">All namesake hits cleared</p>
 			<p class="text-3xl font-semibold tabular-nums">{pct(m.namesakesRuledOut)}%</p>
 			<p class="text-xs text-muted-foreground">
 				{m.namesakesRuledOut.pass} of {m.namesakesRuledOut.total}; the rest stay open for lack of evidence
@@ -109,7 +109,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 			</TableBody>
 		</Table>
 		<p class="text-xs text-muted-foreground">
-			★ critical: the real listed person must never be discounted. ◇ labelled namesake: a known classification error that
+			★ critical: the real listed person must never be cleared. ◇ labelled namesake: a known classification error that
 			must stay fixed.
 		</p>
 	</section>

@@ -12,7 +12,7 @@ export const VERDICT_LABEL = {
 /** Outcome of one list hit. */
 export const HIT_LABEL = {
 	escalate: 'Potential match',
-	likely_false_positive: 'Discounted',
+	likely_false_positive: 'Cleared',
 	insufficient_evidence: 'Insufficient data'
 } as const;
 
@@ -28,7 +28,7 @@ export function dispositionMemo(r: ScreeningResult): string {
 		`- Screened: ${new Date(r.screenedAt).toUTCString()}`,
 		`- Subject: ${c.type}${c.country ? `, ${c.country}` : ''}${c.employer ? `, ${c.employer}` : ''}${c.dob ? `, DOB ${c.dob}` : ''}`,
 		`- Recommendation: **${VERDICT_LABEL[r.overall]}**`,
-		`- Potential matches: ${r.legacyAlerts}; discounted as false positives with evidence: ${cleared.length}; open: ${open.length}`,
+		`- Potential matches: ${r.legacyAlerts}; cleared as false positives with evidence: ${cleared.length}; open: ${open.length}`,
 		''
 	];
 
@@ -102,6 +102,6 @@ export function whyLine(r: ScreeningResult): string {
 		return `Adverse media: ${media.category.replaceAll('_', ' ')}, ${media.legalStage.replaceAll('_', ' ')} (${media.domain})`;
 	if (open.length)
 		return `${open.length} list ${open.length === 1 ? 'match' : 'matches'} not ruled out: ${open[0].reasons[0] ?? ''}`;
-	if (r.decisions.length) return `All ${r.decisions.length} potential matches discounted with evidence`;
+	if (r.decisions.length) return `All ${r.decisions.length} potential matches cleared with evidence`;
 	return 'No list match and no adverse media';
 }

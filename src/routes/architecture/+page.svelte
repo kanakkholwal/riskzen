@@ -75,7 +75,7 @@ let nodes = $state.raw<Node<ArchData>[]>([
 	n('decide', COL[2], 300, {
 		kind: 'module',
 		eyebrow: 'Step 3',
-		title: 'Discount on hard evidence',
+		title: 'Clear on hard evidence',
 		items: ['Birth year, entity type', 'Career vs public office']
 	}),
 	n('media', COL[2], 450, {
@@ -165,7 +165,7 @@ const legend = [
 	{ dot: 'bg-destructive', label: 'External agent' }
 ];
 const decisions = [
-	'A potential match is discounted only on a hard contradiction; country alone never discounts.',
+	'A potential match is cleared only on a hard contradiction; country alone never clears.',
 	'Person lookup runs only after a potential match, to respect 5 requests a minute.',
 	'The LLM tags articles; their weight, the risk rating and every decision are computed in code.',
 	'Block needs a near-exact sanctions match corroborated by birth year or country.',

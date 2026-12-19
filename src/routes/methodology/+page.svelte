@@ -105,7 +105,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p>
 			<b>Confidence:</b> the name score of the best profile, multiplied by
 			<span class="">{RULES.ambiguityFactor}</span> when several same-named profiles exist and no employer picks
-			one. A profile's facts can discount a match only at <span class="">{RULES.evidenceConfidence}</span> or above.
+			one. A profile's facts can clear a match only at <span class="">{RULES.evidenceConfidence}</span> or above.
 		</p>
 		<p>
 			<b>Birth year:</b> education start minus <span class="">{RULES.universityEntryAge}</span> (an estimate);
@@ -114,10 +114,10 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		</p>
 	</section>
 
-	<section id="discounting" class="flex flex-col gap-2">
-		<h2 class="text-lg font-semibold">3. Discounting a potential match</h2>
+	<section id="clearing" class="flex flex-col gap-2">
+		<h2 class="text-lg font-semibold">3. Clearing a potential match</h2>
 		<p><b>Question:</b> can the evidence prove this list entry is someone else?</p>
-		<p>A match is discounted only on a hard contradiction. Everything else stays open for review.</p>
+		<p>A match is cleared only on a hard contradiction. Everything else stays open for review.</p>
 		<ul class="flex list-disc flex-col gap-1 pl-5">
 			<li>
 				Customer date of birth (from KYC) more than <span class="">{RULES.dobToleranceYears}</span> years from the
@@ -135,7 +135,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 			</li>
 		</ul>
 		<p>
-			<b>Never discounts:</b> country or residence (sanctioned people live abroad), a soft birth-year gap, a missing middle
+			<b>Never clears:</b> country or residence (sanctioned people live abroad), a soft birth-year gap, a missing middle
 			name. These are shown as context only.
 		</p>
 	</section>
@@ -202,7 +202,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 				<b>Declared employer:</b> the employer the customer declared at onboarding. A profile whose current role differs is
 				probably someone else: it is shown, but its confidence is capped at
 				<span class="">{RULES.unverifiedProfileConfidence}</span>, below the {RULES.evidenceConfidence} needed, so it
-				cannot discount any match.
+				cannot clear any match.
 			</li>
 			<li><b>Named by press:</b> publishers that name the person together with the profile's employer. Shown, not required.</li>
 		</ul>
@@ -218,8 +218,8 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p>
 			<b>How:</b> the highest factor sets the rating; every factor is listed with its source. Prohibited: a near-exact open
 			sanctions match corroborated by a birth year or a shared country. High: PEP, corroborated adverse media, FATF
-			call-for-action country, or a fabricated-profile verdict. Medium: FATF increased-monitoring country, weak or settled
-			media, a match that could not be discounted, or a profile authenticity flag. Low: none of these.
+			call-for-action country. Medium: FATF increased-monitoring country, weak or settled
+			media, or a match that could not be cleared. Low: none of these.
 		</p>
 		<p>
 			<b>Sources:</b> FATF public statements of 30 October 2026; re-KYC at least every 2, 8 and 10 years for high, medium and
@@ -233,7 +233,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p>
 			<b>Question:</b> may an agent pay or contract this company right now? Directors and KMP count only with a current role at
 			the company and a location in its country. <b>Block</b> needs the Prohibited sanctions condition above; a name alone is a
-			potential match and only <b>holds</b>. PEPs, corroborated adverse media and undiscounted matches hold. Otherwise
+			potential match and only <b>holds</b>. PEPs, corroborated adverse media and uncleared matches hold. Otherwise
 			<b>proceed</b>. Every reason links its source and case.
 		</p>
 	</section>
@@ -243,7 +243,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<ul class="flex list-disc flex-col gap-1 pl-5">
 			<li>Does: tag each article's category, the customer's role and the legal stage, with a verbatim quote.</li>
 			<li>Does: draft the grounds section of the Principal Officer memo, citing numbered evidence.</li>
-			<li>Does not: score, discount, escalate, rate risk or decide a payment. All of those are rules in code.</li>
+			<li>Does not: score, clear, escalate, rate risk or decide a payment. All of those are rules in code.</li>
 		</ul>
 	</section>
 
@@ -252,7 +252,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<ul class="flex list-disc flex-col gap-1 pl-5 text-muted-foreground">
 			<li>Weights and thresholds are policy choices, not calibrated on a large labelled set.</li>
 			<li>PEP data covers India, the UK, the US, the UAE, Singapore and Russia in this build.</li>
-			<li>Birth years from education are estimates; only gaps far outside estimate error discount.</li>
+			<li>Birth years from education are estimates; only gaps far outside estimate error clear.</li>
 			<li>Transaction screening only; transaction monitoring needs account data this build does not have.</li>
 		</ul>
 	</section>

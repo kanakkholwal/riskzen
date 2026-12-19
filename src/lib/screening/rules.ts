@@ -14,7 +14,7 @@ export const RULES = {
 	minimumStartAge: 16,
 	/** Education-based estimate this many years younger than the list person is implausible (entry at 33+). */
 	educationGapYears: 15,
-	/** Identity confidence a profile needs before its facts can discount a match. */
+	/** Identity confidence a profile needs before its facts can clear a match. */
 	evidenceConfidence: 0.8,
 	/** Stricter bar for the career-vs-public-office rule. */
 	careerRuleConfidence: 0.9,

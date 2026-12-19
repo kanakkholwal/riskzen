@@ -166,7 +166,7 @@ const filters = [
 			<p class="text-xs text-muted-foreground">customers that need an analyst</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
-			<p class="text-sm text-muted-foreground">Discounted as false positives</p>
+			<p class="text-sm text-muted-foreground">Cleared as false positives</p>
 			<p class="text-3xl font-semibold tabular-nums">{totals.ruledOut}</p>
 			<p class="text-xs text-muted-foreground">each with a cited contradiction</p>
 		</div>
