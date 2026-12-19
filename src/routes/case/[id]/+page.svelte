@@ -129,7 +129,7 @@ function downloadMemo() {
 			<VerdictBadge verdict={r.overall} />
 		</div>
 		<p class="text-sm text-muted-foreground">
-			<span class="font-mono">{c.id}</span>
+			<span class="">{c.id}</span>
 			· {c.type === 'company' ? 'Company' : 'Person'}{c.country ? ` · ${c.country}` : ''}{c.employer
 				? ` · ${c.employer}`
 				: ''}{c.dob ? ` · DOB ${c.dob}` : ''} · screened {new Date(r.screenedAt).toLocaleString()}
@@ -145,7 +145,7 @@ function downloadMemo() {
 		{#each [{ label: 'Potential matches', value: counts.alerts }, { label: 'Discounted (false positive)', value: counts.ruledOut }, { label: 'Open for L2 review', value: counts.open }, { label: 'Adverse media', value: counts.adverseMedia }] as stat}
 			<div class="rounded-xl bg-card p-4">
 				<dt class="text-sm text-muted-foreground">{stat.label}</dt>
-				<dd class="font-mono text-3xl font-semibold tabular-nums">{stat.value}</dd>
+				<dd class="text-3xl font-semibold tabular-nums">{stat.value}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -248,8 +248,8 @@ function downloadMemo() {
 										</p>
 									</TableCell>
 									<TableCell class="text-sm">{e.kind === 'pep' ? 'PEP' : 'Sanctions'}</TableCell>
-									<TableCell class="font-mono text-xs tabular-nums">{e.birthDates.join(', ') || 'Not listed'}</TableCell>
-									<TableCell class="text-right font-mono text-sm tabular-nums">{d.hit.nameScore.toFixed(2)}</TableCell>
+									<TableCell class="text-xs tabular-nums">{e.birthDates.join(', ') || 'Not listed'}</TableCell>
+									<TableCell class="text-right text-sm tabular-nums">{d.hit.nameScore.toFixed(2)}</TableCell>
 									<TableCell><Badge size="sm" variant={hitVariant[d.verdict]}>{HIT_LABEL[d.verdict]}</Badge></TableCell>
 									<TableCell class="text-sm text-pretty whitespace-normal">{d.reasons.join(' ')}</TableCell>
 								</TableRow>
@@ -314,13 +314,13 @@ function downloadMemo() {
 					</div>
 					<dl class="grid grid-cols-2 gap-2">
 						<dt class="text-muted-foreground">Match confidence</dt>
-						<dd class="font-mono tabular-nums">{p.confidence}</dd>
+						<dd class="tabular-nums">{p.confidence}</dd>
 						<dt class="text-muted-foreground">Birth year</dt>
-						<dd class="font-mono tabular-nums">
+						<dd class="tabular-nums">
 							{p.inferredBirthYear ? `~${p.inferredBirthYear}` : 'No estimate'}{p.latestBirthYear ? `, ≤ ${p.latestBirthYear}` : ''}
 						</dd>
 						<dt class="text-muted-foreground">Profiles matching the search</dt>
-						<dd class="font-mono tabular-nums">{p.namesakes ?? 'n/a'}</dd>
+						<dd class="tabular-nums">{p.namesakes ?? 'n/a'}</dd>
 						<dt class="text-muted-foreground">Declared employer</dt>
 						<dd>
 							{#if corr?.declaredEmployer === 'agrees'}<span class="text-success-strong">Matches</span> {c.employer}
@@ -341,7 +341,7 @@ function downloadMemo() {
 						{#each p.roles.slice(0, 6) as role}
 							<li class="flex justify-between gap-3">
 								<span class="min-w-0 truncate">{role.title ?? 'Role'} · {role.company}</span>
-								<span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+								<span class="shrink-0 text-xs text-muted-foreground tabular-nums">
 									{role.start?.slice(0, 4) ?? '?'}–{role.current ? 'now' : (role.end?.slice(0, 4) ?? '?')}
 								</span>
 							</li>

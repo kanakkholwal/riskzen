@@ -77,7 +77,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p class="max-w-3xl text-pretty text-muted-foreground">
 			Every label and score in RiskZen, what question it answers, how it is computed and where each number comes from.
 			The numbers below are read from the code. They are policy choices made by reasoning about what is plausible, not
-			fitted to labelled data; <a class="text-primary hover:underline" href="/evals">the eval set</a> checks them.
+			fitted to labelled data.
 		</p>
 	</header>
 
@@ -90,7 +90,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 			must fit the list name. Candidates come from phonetic (metaphone) keys over 172,000 sanctions and PEP entities.
 		</p>
 		<p>
-			<b>Number:</b> potential match at <span class="font-mono">{LEGACY_THRESHOLD}</span>. Deliberately wide: this stage is
+			<b>Number:</b> potential match at <span class="">{LEGACY_THRESHOLD}</span>. Deliberately wide: this stage is
 			meant to over-alert, like the screeners banks run; precision comes from the next stages.
 		</p>
 	</section>
@@ -104,12 +104,12 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		</p>
 		<p>
 			<b>Confidence:</b> the name score of the best profile, multiplied by
-			<span class="font-mono">{RULES.ambiguityFactor}</span> when several same-named profiles exist and no employer picks
-			one. A profile's facts can discount a match only at <span class="font-mono">{RULES.evidenceConfidence}</span> or above.
+			<span class="">{RULES.ambiguityFactor}</span> when several same-named profiles exist and no employer picks
+			one. A profile's facts can discount a match only at <span class="">{RULES.evidenceConfidence}</span> or above.
 		</p>
 		<p>
-			<b>Birth year:</b> education start minus <span class="font-mono">{RULES.universityEntryAge}</span> (an estimate);
-			earliest education or role minus <span class="font-mono">{RULES.minimumStartAge}</span> (a hard upper bound). A first
+			<b>Birth year:</b> education start minus <span class="">{RULES.universityEntryAge}</span> (an estimate);
+			earliest education or role minus <span class="">{RULES.minimumStartAge}</span> (a hard upper bound). A first
 			listed job is not used as an estimate: senior profiles often start at their top role.
 		</p>
 	</section>
@@ -120,7 +120,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p>A match is discounted only on a hard contradiction. Everything else stays open for review.</p>
 		<ul class="flex list-disc flex-col gap-1 pl-5">
 			<li>
-				Customer date of birth (from KYC) more than <span class="font-mono">{RULES.dobToleranceYears}</span> years from the
+				Customer date of birth (from KYC) more than <span class="">{RULES.dobToleranceYears}</span> years from the
 				list date; lists often carry year-only or approximate dates.
 			</li>
 			<li>The list person would have been under {RULES.minimumStartAge} when the customer's career or studies began.</li>
@@ -146,22 +146,22 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 		<p>
 			<b>How:</b> Crustdata news and social search, each article fetched through Crustdata for its real publisher and text.
 			MiniMax tags only the facts it can read: subject role and legal stage, quoting the sentence. The weight is computed in
-			code: <span class="font-mono">stage × subject role × source tier × corroboration</span>, and 0 when the article is
-			about a likely namesake. Escalates at <span class="font-mono">{ADVERSE_THRESHOLD}</span>.
+			code: <span class="">stage × subject role × source tier × corroboration</span>, and 0 when the article is
+			about a likely namesake. Escalates at <span class="">{ADVERSE_THRESHOLD}</span>.
 		</p>
 		<div class="grid gap-4 md:grid-cols-3">
 			<div class="rounded-xl bg-card p-3">
 				<p class="font-medium">Legal stage</p>
-				{#each Object.entries(STAGE) as [k, v]}<p class="flex justify-between"><span>{pretty(k)}</span><span class="font-mono">{v}</span></p>{/each}
+				{#each Object.entries(STAGE) as [k, v]}<p class="flex justify-between"><span>{pretty(k)}</span><span class="">{v}</span></p>{/each}
 			</div>
 			<div class="rounded-xl bg-card p-3">
 				<p class="font-medium">Subject role</p>
-				{#each Object.entries(ROLE) as [k, v]}<p class="flex justify-between"><span>{pretty(k)}</span><span class="font-mono">{v}</span></p>{/each}
+				{#each Object.entries(ROLE) as [k, v]}<p class="flex justify-between"><span>{pretty(k)}</span><span class="">{v}</span></p>{/each}
 			</div>
 			<div class="rounded-xl bg-card p-3">
 				<p class="font-medium">Source tier and corroboration</p>
-				{#each Object.entries(TIER) as [k, v]}<p class="flex justify-between"><span>{k}</span><span class="font-mono">{v}</span></p>{/each}
-				{#each [1, 2, 3] as n}<p class="flex justify-between"><span>{n} independent {n === 1 ? 'site' : 'sites'}</span><span class="font-mono">{corroborationFactor(n).toFixed(1)}</span></p>{/each}
+				{#each Object.entries(TIER) as [k, v]}<p class="flex justify-between"><span>{k}</span><span class="">{v}</span></p>{/each}
+				{#each [1, 2, 3] as n}<p class="flex justify-between"><span>{n} independent {n === 1 ? 'site' : 'sites'}</span><span class="">{corroborationFactor(n).toFixed(1)}</span></p>{/each}
 			</div>
 		</div>
 		<p>
@@ -179,7 +179,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 					{@const w = weight(s)}
 					<tr class="border-t border-border">
 						<td class="py-1.5">{s.label}</td>
-						<td class="font-mono tabular-nums">{w.toFixed(2)}</td>
+						<td class="tabular-nums">{w.toFixed(2)}</td>
 						<td class:text-destructive={w >= ADVERSE_THRESHOLD}>{w >= ADVERSE_THRESHOLD ? 'Yes' : 'No'}</td>
 					</tr>
 				{/each}
@@ -201,7 +201,7 @@ const pretty = (v: string) => v.replaceAll('_', ' ');
 			<li>
 				<b>Declared employer:</b> the employer the customer declared at onboarding. A profile whose current role differs is
 				probably someone else: it is shown, but its confidence is capped at
-				<span class="font-mono">{RULES.unverifiedProfileConfidence}</span>, below the {RULES.evidenceConfidence} needed, so it
+				<span class="">{RULES.unverifiedProfileConfidence}</span>, below the {RULES.evidenceConfidence} needed, so it
 				cannot discount any match.
 			</li>
 			<li><b>Named by press:</b> publishers that name the person together with the profile's employer. Shown, not required.</li>

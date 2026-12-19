@@ -31,7 +31,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">True matches kept open</p>
 			<p
-				class="font-mono text-3xl font-semibold tabular-nums"
+				class="text-3xl font-semibold tabular-nums"
 				class:text-destructive={m.trueMatchesKept.pass < m.trueMatchesKept.total}
 			>
 				{m.trueMatchesKept.pass}/{m.trueMatchesKept.total}
@@ -41,7 +41,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Labelled namesakes discounted</p>
 			<p
-				class="font-mono text-3xl font-semibold tabular-nums"
+				class="text-3xl font-semibold tabular-nums"
 				class:text-destructive={m.labelledNamesakes.pass < m.labelledNamesakes.total}
 			>
 				{m.labelledNamesakes.pass}/{m.labelledNamesakes.total}
@@ -50,19 +50,19 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">All namesake hits discounted</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{pct(m.namesakesRuledOut)}%</p>
+			<p class="text-3xl font-semibold tabular-nums">{pct(m.namesakesRuledOut)}%</p>
 			<p class="text-xs text-muted-foreground">
 				{m.namesakesRuledOut.pass} of {m.namesakesRuledOut.total}; the rest stay open for lack of evidence
 			</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Name matcher</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{m.matcher.pass}/{m.matcher.total}</p>
+			<p class="text-3xl font-semibold tabular-nums">{m.matcher.pass}/{m.matcher.total}</p>
 			<p class="text-xs text-muted-foreground">alert and no-alert pairs, deterministic</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Cases passing</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{m.cases.pass}/{m.cases.total}</p>
+			<p class="text-3xl font-semibold tabular-nums">{m.cases.pass}/{m.cases.total}</p>
 			<p class="text-xs text-muted-foreground">every check on the case</p>
 		</div>
 	</section>
@@ -83,7 +83,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 					<TableRow class="align-top">
 						<TableCell>
 							<a class="font-medium hover:underline" href="/case/{encodeURIComponent(row.customer.id)}">{row.customer.name}</a>
-							<p class="font-mono text-xs text-muted-foreground">{row.customer.id}</p>
+							<p class="text-xs text-muted-foreground">{row.customer.id}</p>
 							{#if row.expect.labelled === 'revised'}
 								<Badge size="sm" variant="warning" title={row.expect.revisedReason}>revised label</Badge>
 							{/if}
@@ -131,7 +131,7 @@ const pct = (x: { pass: number; total: number }) => (x.total ? Math.round((x.pas
 					<TableRow>
 						<TableCell class="font-medium">{c.customer}</TableCell>
 						<TableCell>{c.list}</TableCell>
-						<TableCell class="text-right font-mono tabular-nums">{c.score.toFixed(2)}</TableCell>
+						<TableCell class="text-right tabular-nums">{c.score.toFixed(2)}</TableCell>
 						<TableCell>
 							<Badge size="sm" variant={c.pass ? 'success' : 'destructive'}>{c.alert ? 'alert' : 'no alert'}</Badge>
 						</TableCell>

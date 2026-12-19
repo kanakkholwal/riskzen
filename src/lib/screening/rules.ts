@@ -1,7 +1,7 @@
 /**
  * Every threshold a decision depends on, in one place so the methodology page shows the numbers the code uses.
  * These are policy choices, set by reasoning about what is physically or administratively plausible, not fitted
- * to labelled data; the eval set checks them.
+ * to labelled data.
  */
 export const RULES = {
 	/** Name score at which a name-only screener raises a potential match. */

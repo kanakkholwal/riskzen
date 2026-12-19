@@ -29,3 +29,5 @@ vite.config.ts.timestamp-*
 data/raw
 data/seed
 video/node_modules
+video/frames
+video/seg

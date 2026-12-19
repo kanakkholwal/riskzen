@@ -26,7 +26,7 @@ let nodes = $state.raw<Node<ArchData>[]>([
 		kind: 'client',
 		eyebrow: 'SvelteKit UI',
 		title: 'Analyst console',
-		items: ['Customers, cases, KYB, evals', 'Evidence with sources', 'CRR and memos']
+		items: ['Customers, cases, KYB', 'Evidence with sources', 'CRR and memos']
 	}),
 	n('runner', COL[0], 170, {
 		kind: 'client',

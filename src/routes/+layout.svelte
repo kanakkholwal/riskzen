@@ -18,7 +18,6 @@ onMount(() => {
 const nav = [
 	{ href: '/', label: 'Customers', match: (p: string) => p === '/' || p.startsWith('/case') },
 	{ href: '/kyb', label: 'Companies (KYB)', match: (p: string) => p.startsWith('/kyb') },
-	{ href: '/evals', label: 'Evals', match: (p: string) => p.startsWith('/evals') },
 	{ href: '/methodology', label: 'Methodology', match: (p: string) => p.startsWith('/methodology') },
 	{ href: '/architecture', label: 'Architecture', match: (p: string) => p.startsWith('/architecture') }
 ];
@@ -51,7 +50,7 @@ const nav = [
 		{#if runner.remaining}
 			<div class="mt-auto flex items-center gap-2 rounded-lg bg-background px-2 py-1.5 text-xs" role="status">
 				<span class="size-2 animate-pulse rounded-full bg-primary"></span>
-				Screening · <span class="font-mono tabular-nums">{runner.remaining}</span> left
+				Screening · <span class="tabular-nums">{runner.remaining}</span> left
 			</div>
 		{/if}
 		<button

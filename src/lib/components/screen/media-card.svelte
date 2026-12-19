@@ -26,7 +26,7 @@ const facts = $derived([
 <article class="flex flex-col gap-3 rounded-xl bg-card p-4">
 	<header class="flex items-start gap-3">
 		<span
-			class="shrink-0 rounded-md px-2 py-0.5 font-mono text-sm font-semibold tabular-nums {m.adverse
+			class="shrink-0 rounded-md px-2 py-0.5 text-sm font-semibold tabular-nums {m.adverse
 				? 'bg-destructive/10 text-destructive'
 				: 'bg-warning/15 text-warning-strong'}">{m.weight.toFixed(2)}</span
 		>
@@ -49,7 +49,7 @@ const facts = $derived([
 		<blockquote class="border-l-2 border-border pl-3 text-sm text-pretty text-muted-foreground">“{m.quote}”</blockquote>
 	{/if}
 
-	<p class="font-mono text-xs text-muted-foreground tabular-nums">
+	<p class="text-xs text-muted-foreground tabular-nums">
 		{w.stage.toFixed(2)} stage × {w.role.toFixed(2)} role × {w.tier.toFixed(2)} source × {w.corroboration.toFixed(2)} corroboration
 		= {m.weight.toFixed(2)} · escalates at {ADVERSE_THRESHOLD}
 	</p>

@@ -108,7 +108,7 @@ async function start() {
 	<header class="flex flex-wrap items-end justify-between gap-4">
 		<div>
 			<h1 class="text-2xl font-semibold tracking-tight">{companyName || data.domain}</h1>
-			<p class="font-mono text-sm text-muted-foreground">{data.domain}</p>
+			<p class="text-sm text-muted-foreground">{data.domain}</p>
 		</div>
 		<Button onclick={start} disabled={phase === 'loading' || phase === 'screening'}>
 			{phase === 'idle' ? (rows.length ? 'Re-check' : 'Screen company') : phase === 'done' ? 'Re-check' : 'Screening…'}
@@ -121,7 +121,7 @@ async function start() {
 			{#each [{ label: 'Directors and KMP', value: people.length, note: 'verified: current role here, in-country' }, { label: 'Unverified claims', value: unverified.length, note: 'excluded from the decision' }, { label: 'Escalated', value: people.filter((x) => x.overall === 'escalate').length, note: 'officers needing a look' }, { label: 'Adverse media', value: results.filter((x) => x.media.some((m) => m.adverse)).length, note: 'company or officers' }] as t}
 				<div class="rounded-xl bg-card p-4">
 					<dt class="text-sm text-muted-foreground">{t.label}</dt>
-					<dd class="font-mono text-3xl font-semibold tabular-nums">{t.value}</dd>
+					<dd class="text-3xl font-semibold tabular-nums">{t.value}</dd>
 					<dd class="text-xs text-muted-foreground">{t.note}</dd>
 				</div>
 			{/each}
@@ -202,7 +202,7 @@ async function start() {
 						<TableCell class="text-sm whitespace-normal text-muted-foreground"
 							>{r?.profile?.location.raw ?? (row.customer.type === 'company' ? 'Company record' : '')}</TableCell
 						>
-						<TableCell class="text-right font-mono tabular-nums whitespace-nowrap">
+						<TableCell class="text-right tabular-nums whitespace-nowrap">
 							{#if n}{n.alerts}{#if n.alerts}<span class="text-xs text-muted-foreground"> · {n.ruledOut} out</span>{/if}{:else}·{/if}
 						</TableCell>
 						<TableCell class="text-sm whitespace-normal text-muted-foreground">{r ? whyLine(r) : ''}</TableCell>

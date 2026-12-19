@@ -14,6 +14,9 @@ importers:
       hyperframes:
         specifier: ~0.10.46
         version: 0.10.46
+      puppeteer-core:
+        specifier: ^25.19.0
+        version: 25.19.0(yauzl@3.4.0)
 
 packages:
 

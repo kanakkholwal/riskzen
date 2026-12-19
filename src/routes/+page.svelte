@@ -157,22 +157,22 @@ const filters = [
 	<section aria-label="Summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Potential matches</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{totals.alerts}</p>
+			<p class="text-3xl font-semibold tabular-nums">{totals.alerts}</p>
 			<p class="text-xs text-muted-foreground">what a list matcher sends to analysts</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Escalated by RiskZen</p>
-			<p class="font-mono text-3xl font-semibold text-destructive tabular-nums">{byOutcome.escalate}</p>
+			<p class="text-3xl font-semibold text-destructive tabular-nums">{byOutcome.escalate}</p>
 			<p class="text-xs text-muted-foreground">customers that need an analyst</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Discounted as false positives</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{totals.ruledOut}</p>
+			<p class="text-3xl font-semibold tabular-nums">{totals.ruledOut}</p>
 			<p class="text-xs text-muted-foreground">each with a cited contradiction</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Adverse media</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{totals.media}</p>
+			<p class="text-3xl font-semibold tabular-nums">{totals.media}</p>
 			<p class="text-xs text-muted-foreground">customers with corroborated reports</p>
 		</div>
 	</section>
@@ -192,7 +192,7 @@ const filters = [
 				{#each riskMix as m}
 					<span class="flex items-center gap-1.5"
 						><span class="size-2 rounded-full {riskColor[m.rating]}"></span>{RATING_LABEL[m.rating]}
-						<span class="font-mono text-muted-foreground tabular-nums">{m.count}</span></span
+						<span class="text-muted-foreground tabular-nums">{m.count}</span></span
 					>
 				{/each}
 			</div>
@@ -202,7 +202,7 @@ const filters = [
 	{#if running}
 		<div class="flex items-center gap-3">
 			<Progress value={((rows.length - inFlight) / rows.length) * 100} class="flex-1" />
-			<span class="font-mono text-xs text-muted-foreground tabular-nums">{inFlight} left</span>
+			<span class="text-xs text-muted-foreground tabular-nums">{inFlight} left</span>
 			<span class="text-xs text-muted-foreground"
 				>Crustdata allows 5 lookups a minute; cached customers return instantly.</span
 			>
@@ -226,7 +226,7 @@ const filters = [
 						onclick={() => (filter = f.value)}
 					>
 						{f.label}
-						<span class="font-mono text-xs text-muted-foreground tabular-nums"
+						<span class="text-xs text-muted-foreground tabular-nums"
 							>{f.value === 'all' ? rows.length : byOutcome[f.value]}</span
 						>
 					</Button>
@@ -255,7 +255,7 @@ const filters = [
 							onkeydown={(e: KeyboardEvent) => e.key === 'Enter' && open(row)}
 							tabindex={r ? 0 : -1}
 						>
-							<TableCell class="font-mono text-xs text-muted-foreground">{row.customer.id}</TableCell>
+							<TableCell class="text-xs text-muted-foreground">{row.customer.id}</TableCell>
 							<TableCell>
 								<p class="font-medium">{row.customer.name}</p>
 								<p class="text-xs text-muted-foreground">
@@ -275,7 +275,7 @@ const filters = [
 									>
 								{/if}
 							</TableCell>
-							<TableCell class="text-right font-mono tabular-nums whitespace-nowrap">
+							<TableCell class="text-right tabular-nums whitespace-nowrap">
 								{#if n}{n.alerts}{#if n.alerts}<span class="text-xs text-muted-foreground"> · {n.ruledOut} out</span>{/if}{:else}·{/if}
 							</TableCell>
 							<TableCell class="text-sm whitespace-normal text-muted-foreground">{r ? whyLine(r) : ''}</TableCell>

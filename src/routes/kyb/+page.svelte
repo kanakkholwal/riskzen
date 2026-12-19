@@ -60,22 +60,22 @@ function submit(event: SubmitEvent) {
 	<section aria-label="Summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Companies screened</p>
-			<p class="font-mono text-3xl font-semibold tabular-nums">{data.companies.length}</p>
+			<p class="text-3xl font-semibold tabular-nums">{data.companies.length}</p>
 			<p class="text-xs text-muted-foreground">{tally.officers} directors and KMP verified</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Proceed</p>
-			<p class="font-mono text-3xl font-semibold text-success-strong tabular-nums">{tally.proceed}</p>
+			<p class="text-3xl font-semibold text-success-strong tabular-nums">{tally.proceed}</p>
 			<p class="text-xs text-muted-foreground">safe to pay or contract</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Hold</p>
-			<p class="font-mono text-3xl font-semibold text-warning-strong tabular-nums">{tally.hold}</p>
+			<p class="text-3xl font-semibold text-warning-strong tabular-nums">{tally.hold}</p>
 			<p class="text-xs text-muted-foreground">PEP, adverse media or open match</p>
 		</div>
 		<div class="rounded-xl bg-card p-4">
 			<p class="text-sm text-muted-foreground">Block</p>
-			<p class="font-mono text-3xl font-semibold text-destructive tabular-nums">{tally.block}</p>
+			<p class="text-3xl font-semibold text-destructive tabular-nums">{tally.block}</p>
 			<p class="text-xs text-muted-foreground">near-exact open sanctions match</p>
 		</div>
 	</section>
@@ -100,12 +100,12 @@ function submit(event: SubmitEvent) {
 							<TableRow class="cursor-pointer align-top" onclick={() => goto(`/kyb/${encodeURIComponent(c.domain)}`)}>
 								<TableCell>
 									<a class="font-medium hover:underline" href="/kyb/{encodeURIComponent(c.domain)}">{c.name}</a>
-									<p class="font-mono text-xs text-muted-foreground">{c.domain}</p>
+									<p class="text-xs text-muted-foreground">{c.domain}</p>
 								</TableCell>
-								<TableCell class="text-right font-mono tabular-nums">{c.officers}</TableCell>
-								<TableCell class="text-right font-mono tabular-nums">{c.escalated}</TableCell>
-								<TableCell class="text-right font-mono tabular-nums">{c.livePeps}</TableCell>
-								<TableCell class="text-right font-mono tabular-nums">{c.adverseMedia}</TableCell>
+								<TableCell class="text-right tabular-nums">{c.officers}</TableCell>
+								<TableCell class="text-right tabular-nums">{c.escalated}</TableCell>
+								<TableCell class="text-right tabular-nums">{c.livePeps}</TableCell>
+								<TableCell class="text-right tabular-nums">{c.adverseMedia}</TableCell>
 								<TableCell>
 									{#if c.inProgress}
 										<span class="flex items-center gap-1.5 text-sm text-muted-foreground"
@@ -130,7 +130,7 @@ function submit(event: SubmitEvent) {
 			<div class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
 				Try:
 				{#each examples as example}
-					<a class="font-mono text-foreground hover:underline" href="/kyb/{example}">{example}</a>
+					<a class="text-foreground hover:underline" href="/kyb/{example}">{example}</a>
 				{/each}
 			</div>
 		</section>

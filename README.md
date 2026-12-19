@@ -56,8 +56,8 @@ The job, end to end:
 - **Company registry checks:** confirm directors against MCA filings. Not now: no registry source in this build.
 - **Perpetual KYC:** Crustdata watchers re-screen a customer when their role changes. Not now: watches need a public
   webhook, and the app runs locally.
-- **Calibrated weights:** fit adverse media weights and thresholds on a labelled set. Not now: the labelled set has 9
-  cases, too few to fit anything.
+- **Calibrated weights:** fit adverse media weights and thresholds on a labelled set. Not now: that needs a large labelled
+  set of real screening outcomes.
 - **Wider PEP coverage:** PEPs are loaded for 6 countries. Not now: the full PEP file is 2 million entities, too large
   for a one-day D1 load.
 
@@ -72,7 +72,6 @@ pnpm db:migrate:local
 # Download OpenSanctions targets.simple.csv for "sanctions" and "peps" into data/raw/ as sanctions.csv and peps.csv
 pnpm db:index && pnpm db:seed:local
 pnpm dev                              # http://localhost:5173
-node scripts/eval.mjs                 # re-screens the labelled eval cases (cached responses are free)
 ```
 
 Crustdata self-serve limits are 5 requests per minute per endpoint, so a first screening with a potential match takes
@@ -83,7 +82,7 @@ about 30 seconds. Every Crustdata and MiniMax response is cached in D1, so repea
 ```mermaid
 flowchart LR
   subgraph Browser
-    UI[Analyst UI: customers, case, KYB, evals]
+    UI[Analyst UI: customers, case, KYB]
     Runner[Screening runner: app-wide, 3 workers]
   end
   Agent[Payments or procurement agent]
@@ -150,8 +149,8 @@ flowchart LR
 - **Name matcher alone vs resolution first.** A plain list matcher worked as a recall stage but flooded the queue
   (16 potential matches for one Sergey Ivanov). We kept it wide and added Crustdata identity resolution to discount
   on evidence.
-- **LLM decides vs rules decide.** Letting the model judge matches made decisions unexplainable and unrepeatable. Rules
-  decide; the model only tags articles and writes prose.
+- **LLM decides vs rules decide (considered, not built).** A model judging matches would give answers that cannot be
+  explained or repeated in an audit. Rules decide; the model only tags articles and writes prose.
 - **Birth year from the first listed job.** It wrongly discounted Narendra Modi's PEP entry (his profile starts at
   Chief Minister in 2001). We now estimate age only from education start and use roles as an upper bound.
 - **Unwrapping Google redirect links vs Crustdata web fetch.** Crustdata returns news as Google redirect links, which
@@ -168,29 +167,13 @@ flowchart LR
   cross-checks: the customer's declared employer and publishers naming the person.
 - **Screening loop inside the page.** Leaving the page cancelled it, and Paytm was left half-screened. It now runs on
   a D1 job queue with one app-wide runner.
-- **Evals with labels changed after seeing results.** That graded our own homework. Each case now names the real list
-  entry that must stay open and known namesakes that must be discounted, and revised labels are flagged.
-
-## Evals
-
-`/evals` scores labelled cases (`data/evals/cases.json`) against the latest saved screenings and runs a name-matching
-set (`data/evals/matcher.json`) live.
-
-- **True matches kept open: 3 of 3** (Narendra Modi, Vijay Mallya, Dawood Ibrahim). This must stay at 100%.
-- **Labelled namesakes discounted: 4 of 4**, including Vijay Shekhar Sharma vs the PEP entry "Vijay Sharma".
-- **All namesake hits discounted: 14 of 21.** The rest stay open because nothing on file rules them out.
-- **Name matcher: 12 of 12** pairs, including bugs found during the build (Sophia Rey vs Sophia Li, Govindraj M K vs
-  Govindaraja I).
-- **Cases: 9 of 9.** Three labels were revised after seeing a result; each is flagged with the reason.
-
-The set is small and mostly public figures, and live news and model outputs are cached, so a fresh run can differ.
 
 ## Stack and reused work
 
 - SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, Cloudflare Workers and D1 via the `cf` CLI, Drizzle ORM
 - Vercel AI SDK with `@ai-sdk/minimax`, zod, ky, p-queue, papaparse
 - Matching: `cmpstr` (Jaro-Winkler, metaphone) and `any-ascii` (transliteration)
-- UI: Baby UI components and theme, `@docvia/markdown`, `@xyflow/svelte` (Svelte Flow), Inter and JetBrains Mono
+- UI: Baby UI components and theme, `@docvia/markdown`, `@xyflow/svelte` (Svelte Flow), `mode-watcher`, Inter and JetBrains Mono
 - Demo video: HyperFrames; tests: Vitest; lint and format: Biome
 
 ## Data and licences
