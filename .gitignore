@@ -31,3 +31,5 @@ data/seed
 video/node_modules
 video/frames
 video/seg
+video/out/*-v1.mp4
+video/out/*-v2.mp4
