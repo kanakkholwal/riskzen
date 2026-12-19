@@ -1,0 +1,548 @@
+@font-face {
+	font-family: "Inter";
+	src: url("assets/inter.woff2") format("woff2");
+	font-weight: 100 900;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("assets/jetbrains-mono.woff2") format("woff2");
+	font-weight: 100 800;
+}
+
+/* Baby UI tokens from src/routes/layout.css */
+:root {
+	--background: oklch(100% 0 0);
+	--foreground: oklch(16% 0.002 265);
+	--card: oklch(97.5% 0.001 265);
+	--muted: oklch(95.3% 0.002 265);
+	--muted-foreground: oklch(50% 0.004 265);
+	--border: oklch(16% 0.002 265 / 0.08);
+	--primary: oklch(54.6% 0.245 262.88);
+	--destructive: oklch(58% 0.2 25);
+	--destructive-strong: color-mix(in oklab, var(--destructive) 64%, var(--foreground));
+	--success: oklch(73.29% 0.1935 150.81);
+	--success-strong: color-mix(in oklab, var(--success) 57%, var(--foreground));
+	--warning: oklch(78.19% 0.1585 72.33);
+	--warning-strong: color-mix(in oklab, var(--warning) 53%, var(--foreground));
+	--accent: oklch(16% 0.002 265 / 0.06);
+	--ground: oklch(94.2% 0.003 265);
+	--shadow-hero:
+		0 1px 0 0 rgb(0 0 0 / 0.04), 0 30px 80px -24px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.05);
+	--shadow-sat: 0 0 0 1px rgb(0 0 0 / 0.06), 0 18px 40px -14px rgb(0 0 0 / 0.22);
+	--sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html,
+body {
+	width: 1920px;
+	height: 1080px;
+	overflow: hidden;
+	background: var(--ground);
+}
+#root {
+	position: relative;
+	width: 1920px;
+	height: 1080px;
+	overflow: hidden;
+	background: var(--ground);
+	font-family: var(--sans);
+	color: var(--foreground);
+	-webkit-font-smoothing: antialiased;
+	isolation: isolate;
+}
+.scene {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+.mono {
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+}
+.muted {
+	color: var(--muted-foreground);
+}
+
+/* Headline in the top-left gutter; two lines can swap in place */
+.headline {
+	position: absolute;
+	left: 96px;
+	top: 52px;
+	height: 72px;
+	width: 1700px;
+	font-size: 40px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+.headline > div {
+	position: absolute;
+	left: 0;
+	top: 0;
+	white-space: nowrap;
+}
+
+/* App window: our sidebar shell, inset left and top, running off right and bottom */
+.window {
+	position: absolute;
+	top: 152px;
+	height: 1040px;
+	border-radius: 18px;
+	background: var(--background);
+	box-shadow: var(--shadow-hero);
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 264px 1fr;
+}
+.sidebar {
+	background: var(--card);
+	padding: 30px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+}
+.brand {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 0 12px;
+}
+.brand b {
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.brand span {
+	font-size: 16px;
+	color: var(--muted-foreground);
+}
+.nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.nav div {
+	font-size: 21px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	color: var(--muted-foreground);
+}
+.nav div.on {
+	background: var(--accent);
+	color: var(--foreground);
+	font-weight: 500;
+}
+.content {
+	padding: 40px 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+	min-width: 0;
+}
+.crumb {
+	font-size: 19px;
+	color: var(--muted-foreground);
+}
+.title-row {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+.title-row .t {
+	font-size: 40px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+.meta {
+	font-size: 20px;
+	color: var(--muted-foreground);
+	margin-top: -14px;
+}
+
+/* Badges: verdict colours mean verdicts only */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 0 14px;
+	border-radius: 9px;
+	font-size: 18px;
+	font-weight: 500;
+	white-space: nowrap;
+	line-height: 1;
+}
+.badge.dot::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
+.badge.sm {
+	height: 28px;
+	padding: 0 10px;
+	font-size: 16px;
+	border-radius: 7px;
+}
+.b-neutral {
+	background: var(--muted);
+	color: var(--foreground);
+}
+.b-outline {
+	box-shadow: inset 0 0 0 1px var(--border);
+	color: var(--foreground);
+}
+.b-red {
+	background: color-mix(in oklab, var(--destructive) 12%, white);
+	color: var(--destructive-strong);
+}
+.b-green {
+	background: color-mix(in oklab, var(--success) 18%, white);
+	color: var(--success-strong);
+}
+.b-amber {
+	background: color-mix(in oklab, var(--warning) 22%, white);
+	color: var(--warning-strong);
+}
+
+/* Stat tiles */
+.tiles {
+	display: grid;
+	gap: 18px;
+}
+.tile {
+	background: var(--card);
+	border-radius: 14px;
+	padding: 20px 22px;
+}
+.tile .l {
+	font-size: 19px;
+	color: var(--muted-foreground);
+}
+.tile .v {
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+	font-size: 54px;
+	font-weight: 600;
+	margin-top: 6px;
+	line-height: 1.1;
+}
+
+/* Tables */
+.table {
+	display: flex;
+	flex-direction: column;
+}
+.tr {
+	display: grid;
+	align-items: center;
+	gap: 20px;
+	padding: 0 8px;
+	min-height: 66px;
+	border-bottom: 1px solid var(--border);
+	font-size: 21px;
+}
+.th {
+	min-height: 48px;
+	font-size: 18px;
+	color: var(--muted-foreground);
+	font-weight: 500;
+}
+.tr .sub {
+	font-size: 16px;
+	color: var(--muted-foreground);
+	margin-top: 3px;
+}
+.right {
+	text-align: right;
+}
+.why {
+	font-size: 18px;
+	color: var(--muted-foreground);
+	line-height: 1.35;
+}
+.cell-swap {
+	position: relative;
+	height: 34px;
+}
+.cell-swap > * {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+/* Satellite cards straddle the window's left edge over its sidebar */
+.sat {
+	position: absolute;
+	left: 96px;
+	width: 500px;
+	background: var(--background);
+	border-radius: 16px;
+	box-shadow: var(--shadow-sat);
+	padding: 26px 28px;
+	overflow: hidden;
+}
+.sat .k {
+	font-size: 17px;
+	color: var(--muted-foreground);
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+.sat .name {
+	font-size: 32px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	margin-top: 8px;
+}
+.kv {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	gap: 10px 16px;
+	margin-top: 18px;
+	font-size: 20px;
+	line-height: 1.35;
+}
+.kv dt {
+	color: var(--muted-foreground);
+}
+
+/* Media rows */
+.media {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.mrow {
+	display: grid;
+	grid-template-columns: 92px 1fr;
+	gap: 18px;
+	background: var(--card);
+	border-radius: 14px;
+	padding: 20px 22px;
+}
+.mrow .w {
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+	font-size: 32px;
+	font-weight: 600;
+	color: var(--muted-foreground);
+	line-height: 1.2;
+}
+.mrow .w.hot {
+	color: var(--destructive);
+}
+.mrow .ttl {
+	font-size: 23px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+.formula {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+	padding-top: 16px;
+	overflow: hidden;
+}
+.factor {
+	background: var(--background);
+	border-radius: 10px;
+	box-shadow: inset 0 0 0 1px var(--border);
+	padding: 10px 14px;
+	min-width: 150px;
+}
+.factor .fk {
+	font-size: 16px;
+	color: var(--muted-foreground);
+}
+.factor .fv {
+	font-family: var(--mono);
+	font-size: 26px;
+	font-weight: 600;
+	margin-top: 2px;
+}
+.factor .fd {
+	font-size: 16px;
+	color: var(--muted-foreground);
+	margin-top: 2px;
+}
+.op {
+	align-self: center;
+	font-family: var(--mono);
+	font-size: 22px;
+	color: var(--muted-foreground);
+}
+
+/* Risk card and memo */
+.risk {
+	display: grid;
+	grid-template-columns: 300px 1fr 1fr;
+	gap: 34px;
+	background: var(--card);
+	border-radius: 16px;
+	padding: 28px 30px;
+}
+.pill {
+	display: inline-block;
+	font-size: 34px;
+	font-weight: 600;
+	padding: 6px 18px;
+	border-radius: 12px;
+	margin-top: 10px;
+}
+.p-red {
+	background: color-mix(in oklab, var(--destructive) 12%, white);
+	color: var(--destructive);
+}
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-size: 20px;
+	line-height: 1.4;
+}
+.list li {
+	margin-left: 20px;
+}
+.link {
+	color: var(--primary);
+	font-weight: 500;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	height: 50px;
+	padding: 0 18px;
+	border-radius: 10px;
+	font-size: 20px;
+	font-weight: 500;
+	box-shadow:
+		inset 0 0 0 1px var(--border),
+		0 1px 2px rgb(0 0 0 / 0.05);
+	background: var(--background);
+	position: relative;
+	white-space: nowrap;
+}
+.memo {
+	background: var(--card);
+	border-radius: 16px;
+	padding: 26px 30px;
+	overflow: hidden;
+}
+.memo h3 {
+	font-size: 26px;
+	font-weight: 600;
+}
+.memo p {
+	font-size: 21px;
+	line-height: 1.5;
+	margin-top: 10px;
+	max-width: 1200px;
+}
+.cite {
+	color: var(--primary);
+	font-family: var(--mono);
+	font-size: 15px;
+}
+
+/* Decision card and terminal */
+.decision {
+	border-radius: 16px;
+	padding: 24px 28px;
+}
+.d-green {
+	background: color-mix(in oklab, var(--success) 16%, white);
+}
+.decision .dk {
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--success-strong);
+}
+.decision .dv {
+	font-size: 44px;
+	font-weight: 600;
+	color: var(--success-strong);
+	margin-top: 2px;
+}
+.decision .dr {
+	font-size: 20px;
+	margin-top: 6px;
+}
+.term {
+	background: oklch(19% 0.004 265);
+	color: oklch(93% 0.003 265);
+	font-family: var(--mono);
+	font-size: 19px;
+	line-height: 1.55;
+	padding: 24px 26px;
+	border-radius: 16px;
+	box-shadow: var(--shadow-sat);
+}
+.term .c {
+	color: oklch(68% 0.01 265);
+}
+.term .g {
+	color: oklch(80% 0.16 150);
+}
+.term .s {
+	color: oklch(82% 0.11 75);
+}
+.line {
+	white-space: pre;
+	overflow: hidden;
+}
+
+/* Title */
+.wordmark {
+	position: absolute;
+	left: 96px;
+	top: 360px;
+	font-size: 150px;
+	font-weight: 650;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+.tagline {
+	position: absolute;
+	left: 102px;
+	top: 548px;
+	font-size: 46px;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	color: var(--muted-foreground);
+	width: 1400px;
+	line-height: 1.25;
+}
+.tagline b {
+	color: var(--foreground);
+	font-weight: 600;
+}
+.foot {
+	position: absolute;
+	left: 102px;
+	top: 720px;
+	font-family: var(--mono);
+	font-size: 22px;
+	color: var(--muted-foreground);
+}
+
+/* Five eval tiles: labels share a two-line slot so the values align */
+.t5 .tile .l {
+	font-size: 16px;
+	line-height: 1.3;
+	min-height: 42px;
+}

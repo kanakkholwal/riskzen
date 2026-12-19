@@ -1,0 +1,78 @@
+{
+	"name": "riskzen",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test:unit": "vitest --passWithNoTests",
+		"test": "pnpm run test:unit --run",
+		"db:generate": "drizzle-kit generate",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"db:migrate:local": "cf d1 migrations apply 823b97fe-7f2f-4feb-9956-d4922a9f4374 --local --dir drizzle",
+		"deploy": "vite build && cf deploy",
+		"db:migrate:remote": "cf d1 migrations apply 823b97fe-7f2f-4feb-9956-d4922a9f4374 --dir drizzle",
+		"db:seed:local": "cf d1 migrations apply 823b97fe-7f2f-4feb-9956-d4922a9f4374 --local --dir data/seed --table d1_seed",
+		"db:seed:remote": "cf d1 migrations apply 823b97fe-7f2f-4feb-9956-d4922a9f4374 --dir data/seed --table d1_seed",
+		"db:index": "node scripts/build-index.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@sveltejs/adapter-cloudflare": "^10.0.0",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^22",
+		"@types/papaparse": "^5.5.3",
+		"cf": "^1.1.0",
+		"drizzle-kit": "^0.31.11",
+		"drizzle-orm": "^0.45.4",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^11.1.2",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^22.20.0",
+			"onFail": "download"
+		}
+	},
+	"dependencies": {
+		"@ai-sdk/minimax": "^3.0.102",
+		"@docvia/markdown": "^3.1.0",
+		"@fontsource-variable/inter": "^5.3.2",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@xyflow/svelte": "^2.1.0",
+		"ai": "^7.1.14",
+		"any-ascii": "^0.3.3",
+		"bits-ui": "^2.24.1",
+		"clsx": "^2.1.1",
+		"cmpstr": "^3.4.1",
+		"ky": "^2.3.0",
+		"mode-watcher": "^1.1.0",
+		"p-queue": "^10.0.0",
+		"papaparse": "^5.7.2",
+		"tailwind-merge": "^3.7.3",
+		"tailwind-variants": "^4.1.0",
+		"zod": "^4.6.7"
+	}
+}

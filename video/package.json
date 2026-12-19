@@ -1,0 +1,13 @@
+{
+	"name": "riskzen-video",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"render": "hyperframes render . --output out/riskzen-demo.mp4 --fps 30 --quality delivery",
+		"check": "hyperframes check ."
+	},
+	"devDependencies": {
+		"gsap": "^3.15.1",
+		"hyperframes": "~0.10.46"
+	}
+}

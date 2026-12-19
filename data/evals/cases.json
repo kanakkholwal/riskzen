@@ -1,0 +1,157 @@
+[
+	{
+		"customer": {
+			"id": "E01",
+			"type": "person",
+			"name": "Narendra Modi",
+			"country": "IN",
+			"employer": "Government of India"
+		},
+		"expect": {
+			"overall": "escalate",
+			"listKind": "pep",
+			"maxCleared": 0,
+			"note": "Sitting head of government: PEP list hit and live PEP from career data",
+			"trueMatches": [
+				"Q1058"
+			],
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E02",
+			"type": "person",
+			"name": "Rana Kapoor",
+			"country": "IN",
+			"employer": "Yes Bank"
+		},
+		"expect": {
+			"overall": "escalate",
+			"adverseMedia": true,
+			"note": "On no list; caught only by corroborated adverse media (Yes Bank fraud)",
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E03",
+			"type": "person",
+			"name": "Vijay Mallya",
+			"country": "IN",
+			"employer": "United Breweries"
+		},
+		"expect": {
+			"overall": "escalate",
+			"listKind": "pep",
+			"adverseMedia": true,
+			"note": "PEP list hit plus money-laundering reporting",
+			"trueMatches": [
+				"Q173118"
+			],
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E04",
+			"type": "person",
+			"name": "Dawood Ibrahim",
+			"country": "IN"
+		},
+		"expect": {
+			"overall": "escalate",
+			"listKind": "sanction",
+			"note": "UN and OFAC sanctioned; no profile should never clear him",
+			"trueMatches": [
+				"Q553191"
+			],
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E05",
+			"type": "person",
+			"name": "Nirav Modi",
+			"country": "IN",
+			"employer": "Firestar Diamond"
+		},
+		"expect": {
+			"overall": "escalate",
+			"adverseMedia": true,
+			"note": "On no list; PNB fraud reporting across many outlets",
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E06",
+			"type": "company",
+			"name": "Cashfree Payments",
+			"country": "IN"
+		},
+		"expect": {
+			"overall": "clear",
+			"adverseMedia": false,
+			"note": "Clean fintech: must not be flagged",
+			"labelled": "before"
+		}
+	},
+	{
+		"customer": {
+			"id": "E07",
+			"type": "company",
+			"name": "Myntra",
+			"country": "IN"
+		},
+		"expect": {
+			"overall": "clear",
+			"adverseMedia": false,
+			"note": "ED FEMA probe was closed by RBI with a ₹2.88 lakh compounding fee: a settled matter must not escalate",
+			"labelled": "revised",
+			"revisedReason": "First labelled as adverse; the newest article shows the ED FEMA probe was settled by RBI, so the label now expects no escalation"
+		}
+	},
+	{
+		"customer": {
+			"id": "C001",
+			"type": "person",
+			"name": "Sergey Ivanov",
+			"country": "US",
+			"employer": "CQG"
+		},
+		"expect": {
+			"minCleared": 2,
+			"adverseMedia": false,
+			"note": "Denver developer sharing a sanctioned name; namesake news must not stick",
+			"labelled": "revised",
+			"revisedReason": "First expected 12 ruled out, then 2 after the birth-year rule was made stricter; now checks that no namesake news sticks",
+			"falseMatches": [
+				"NK-KYLM4ANehrjHKybw2iBWHe",
+				"Q204027",
+				"Q65170763"
+			]
+		}
+	},
+	{
+		"customer": {
+			"id": "KYB-paytm.com-59984",
+			"type": "person",
+			"name": "Vijay Shekhar Sharma",
+			"employer": "Paytm",
+			"title": "Founder & CEO",
+			"profileUrl": "https://www.linkedin.com/in/vijayshekhar"
+		},
+		"expect": {
+			"minAlerts": 1,
+			"maxOpen": 0,
+			"labelled": "revised",
+			"revisedReason": "Added after a user found the politician entry \"Vijay Sharma\" left open; fixed by the career rule",
+			"note": "Paytm founder vs PEP entry \"Vijay Sharma\" (Wikidata politician, no birth date). Found in use: left open until the career rule; must be ruled out on 28 years of private roles and no public office",
+			"falseMatches": [
+				"Q123783957"
+			]
+		}
+	}
+]

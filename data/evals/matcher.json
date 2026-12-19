@@ -1,0 +1,74 @@
+[
+	{
+		"customer": "Mohammad Ali",
+		"list": "ALI, Muhammad",
+		"alert": true,
+		"why": "Spelling and order variant"
+	},
+	{
+		"customer": "Sergey Ivanov",
+		"list": "Sergei Borisovich Ivanov",
+		"alert": true,
+		"why": "Transliteration plus patronymic"
+	},
+	{
+		"customer": "Abdul Rahman Janoo",
+		"list": "Abdul Rahman",
+		"alert": true,
+		"why": "List name contained in customer name"
+	},
+	{
+		"customer": "Dawood Ibrahim",
+		"list": "DAWOOD IBRAHIM KASKAR",
+		"alert": true,
+		"why": "Sanctioned person, surname omitted"
+	},
+	{
+		"customer": "R. Kapoor",
+		"list": "Rana Kapoor",
+		"alert": true,
+		"why": "Initial fits the given name"
+	},
+	{
+		"customer": "Vijay Shekhar Sharma",
+		"list": "Vijay Sharma",
+		"alert": true,
+		"why": "Alert is right; the decision step rules it out"
+	},
+	{
+		"customer": "Мухаммад Али",
+		"list": "Muhammad Ali",
+		"alert": true,
+		"why": "Cyrillic transliteration"
+	},
+	{
+		"customer": "Sophia Rey",
+		"list": "Sophia Li",
+		"alert": false,
+		"why": "Different surname (found in Myntra KYB)"
+	},
+	{
+		"customer": "Govindraj M K",
+		"list": "Govindaraja I",
+		"alert": false,
+		"why": "Initials contradict (found in Myntra KYB)"
+	},
+	{
+		"customer": "Brandon Ruiz Cruz",
+		"list": "Brandon Lewis",
+		"alert": false,
+		"why": "Surname has no counterpart"
+	},
+	{
+		"customer": "Priya Sharma",
+		"list": "Ivan Petrov",
+		"alert": false,
+		"why": "Unrelated names"
+	},
+	{
+		"customer": "Myntra",
+		"list": "MINTUR",
+		"alert": false,
+		"why": "Short brand name near an unrelated acronym"
+	}
+]
