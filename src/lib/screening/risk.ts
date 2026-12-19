@@ -90,7 +90,7 @@ export function assessRisk(r: ScreeningResult): RiskAssessment {
 		factors.push({
 			level: 'high',
 			factor: 'PEP',
-			detail: `${r.livePep.title}, ${r.livePep.employer} (live career data)`,
+			detail: `${r.livePep.title}, ${r.livePep.employer} (from current career data)`,
 			source: profileLink
 		});
 	} else if (pepHits.length) {

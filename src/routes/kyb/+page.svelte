@@ -88,8 +88,8 @@ function submit(event: SubmitEvent) {
 						<TableRow>
 							<TableHead>Company</TableHead>
 							<TableHead class="text-right">Directors and KMP</TableHead>
-							<TableHead class="text-right">Escalated</TableHead>
-							<TableHead class="text-right">Live PEPs</TableHead>
+							<TableHead class="text-right">Officers escalated</TableHead>
+							<TableHead class="text-right">PEP roles</TableHead>
 							<TableHead class="text-right">Adverse media</TableHead>
 							<TableHead>Decision</TableHead>
 							<TableHead class="w-[34%]">Main reason</TableHead>

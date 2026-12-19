@@ -39,9 +39,9 @@ export const TIER_LABEL: Record<MediaFinding['tier'], string> = {
 };
 
 export const IDENTITY_LABEL: Record<MediaFinding['identity'], string> = {
-	confirmed: 'Employer or city named',
-	name_only: 'Name only (uncommon name)',
-	namesake_risk: 'Likely a namesake'
+	confirmed: 'Yes: employer or city named',
+	name_only: 'Probably: uncommon name',
+	namesake_risk: 'Unclear: likely a namesake'
 };
 
 /** Why an article carries no weight, in one phrase. */

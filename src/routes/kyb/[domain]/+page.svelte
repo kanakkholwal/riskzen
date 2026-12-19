@@ -175,9 +175,9 @@ async function start() {
 					<TableHead>Subject</TableHead>
 					<TableHead>Role</TableHead>
 					<TableHead>Identity (Crustdata)</TableHead>
-					<TableHead class="text-right">Alerts</TableHead>
+					<TableHead class="text-right">Potential matches</TableHead>
 					<TableHead class="w-[28%]">Why</TableHead>
-					<TableHead>CRR</TableHead>
+					<TableHead>Risk rating</TableHead>
 					<TableHead class="w-40">Screening result</TableHead>
 				</TableRow>
 			</TableHeader>

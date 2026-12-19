@@ -3,17 +3,17 @@ import { listEntryUrl } from './sources.ts';
 
 /** Customer-level outcome. */
 export const VERDICT_LABEL = {
-	escalate: 'Escalate',
-	likely_false_positive: 'False positive',
-	insufficient_evidence: 'Needs info',
+	escalate: 'Escalated',
+	likely_false_positive: 'Cleared',
+	insufficient_evidence: 'Needs more evidence',
 	clear: 'No match'
 } as const;
 
 /** Outcome of one list hit. */
 export const HIT_LABEL = {
-	escalate: 'Potential match',
+	escalate: 'Open',
 	likely_false_positive: 'Cleared',
-	insufficient_evidence: 'Insufficient data'
+	insufficient_evidence: 'Not enough evidence'
 } as const;
 
 /** Audit-ready disposition memo (markdown) built only from collected evidence. */
@@ -97,7 +97,7 @@ export function whyLine(r: ScreeningResult): string {
 	const sanction = open.find((d) => d.hit.entity.kind === 'sanction');
 	const media = [...r.media].filter((m) => m.adverse).sort((a, b) => b.weight - a.weight)[0];
 	if (sanction) return `Open sanctions match: ${sanction.hit.entity.name}`;
-	if (r.livePep) return `Live PEP: ${r.livePep.title}`;
+	if (r.livePep) return `PEP role (from career): ${r.livePep.title}`;
 	if (media)
 		return `Adverse media: ${media.category.replaceAll('_', ' ')}, ${media.legalStage.replaceAll('_', ' ')} (${media.domain})`;
 	if (open.length)

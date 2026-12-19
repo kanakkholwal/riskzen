@@ -15,11 +15,8 @@ const facts = $derived([
 	{ label: 'Allegation', value: CATEGORY_LABEL[m.category] },
 	{ label: "Customer's role", value: ROLE_LABEL[m.subjectRole] },
 	{ label: 'Legal stage', value: STAGE_LABEL[m.legalStage] },
-	{ label: 'Identity', value: IDENTITY_LABEL[m.identity] },
-	{
-		label: 'Corroboration',
-		value: `${m.corroboration} ${m.corroboration === 1 ? 'publisher' : 'publishers'}`
-	}
+	{ label: 'Same person?', value: IDENTITY_LABEL[m.identity] },
+	{ label: 'Independent publishers', value: String(m.corroboration) }
 ]);
 </script>
 

@@ -128,9 +128,9 @@ function open(row: Row) {
 
 const filters = [
 	{ value: 'all', label: 'All' },
-	{ value: 'escalate', label: 'Escalate' },
-	{ value: 'insufficient_evidence', label: 'Needs info' },
-	{ value: 'likely_false_positive', label: 'False positive' },
+	{ value: 'escalate', label: 'Escalated' },
+	{ value: 'insufficient_evidence', label: 'Needs more evidence' },
+	{ value: 'likely_false_positive', label: 'Cleared' },
 	{ value: 'clear', label: 'No match' }
 ] as const;
 </script>
@@ -180,7 +180,7 @@ const filters = [
 	{#if results.length}
 		<section aria-label="Risk categories" class="flex flex-col gap-2 rounded-xl bg-card p-4">
 			<div class="flex flex-wrap items-baseline justify-between gap-2">
-				<p class="text-sm font-medium">Customer Risk Rating mix (CRR, RBI risk categorisation)</p>
+				<p class="text-sm font-medium">Risk rating mix (RBI risk categorisation)</p>
 				<p class="text-xs text-muted-foreground">Sets due diligence depth and re-KYC every 10, 8 or 2 years</p>
 			</div>
 			<div class="flex h-2.5 overflow-hidden rounded-full bg-muted">
@@ -241,7 +241,7 @@ const filters = [
 						<TableHead>Identity (Crustdata)</TableHead>
 						<TableHead class="text-right">Potential matches</TableHead>
 						<TableHead class="w-[28%]">Why</TableHead>
-						<TableHead>CRR</TableHead>
+						<TableHead>Risk rating</TableHead>
 						<TableHead class="w-40">Screening result</TableHead>
 					</TableRow>
 				</TableHeader>
@@ -271,7 +271,7 @@ const filters = [
 									<p class="truncate text-xs text-muted-foreground">{r.profile.location.raw ?? ''}</p>
 								{:else if r}
 									<span class="text-xs text-muted-foreground"
-										>{r.decisions.length ? 'No confident match' : 'Not needed: no list match'}</span
+										>{r.decisions.length ? 'No confident Crustdata match' : 'Not needed: no potential match'}</span
 									>
 								{/if}
 							</TableCell>

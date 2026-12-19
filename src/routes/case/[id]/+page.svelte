@@ -142,7 +142,7 @@ function downloadMemo() {
 	</header>
 
 	<dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-		{#each [{ label: 'Potential matches', value: counts.alerts }, { label: 'Cleared (false positive)', value: counts.ruledOut }, { label: 'Open for L2 review', value: counts.open }, { label: 'Adverse media', value: counts.adverseMedia }] as stat}
+		{#each [{ label: 'Potential matches', value: counts.alerts }, { label: 'Cleared (false positive)', value: counts.ruledOut }, { label: 'Still open', value: counts.open }, { label: 'Adverse media', value: counts.adverseMedia }] as stat}
 			<div class="rounded-xl bg-card p-4">
 				<dt class="text-sm text-muted-foreground">{stat.label}</dt>
 				<dd class="text-3xl font-semibold tabular-nums">{stat.value}</dd>
@@ -152,7 +152,7 @@ function downloadMemo() {
 
 	<section aria-label="Customer Risk Rating" class="grid gap-4 rounded-xl bg-card p-5 lg:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]">
 		<div class="flex flex-col gap-2">
-			<p class="text-sm text-muted-foreground">Customer Risk Rating (CRR)</p>
+			<p class="text-sm text-muted-foreground">Risk rating (CRR)</p>
 			<p class="w-fit rounded-lg px-3 py-1 text-2xl font-semibold {riskStyle[risk.rating]}">{RATING_LABEL[risk.rating]}</p>
 			<p class="text-sm text-pretty">{risk.action}</p>
 			{#if risk.reviewEvery}
@@ -230,7 +230,7 @@ function downloadMemo() {
 								<TableHead>List entry</TableHead>
 								<TableHead>List</TableHead>
 								<TableHead>DOB</TableHead>
-								<TableHead class="text-right">Name score</TableHead>
+								<TableHead class="text-right">Name similarity</TableHead>
 								<TableHead>Outcome</TableHead>
 								<TableHead class="w-[40%]">Why</TableHead>
 							</TableRow>
@@ -248,7 +248,7 @@ function downloadMemo() {
 										</p>
 									</TableCell>
 									<TableCell class="text-sm">{e.kind === 'pep' ? 'PEP' : 'Sanctions'}</TableCell>
-									<TableCell class="text-xs tabular-nums">{e.birthDates.join(', ') || 'Not listed'}</TableCell>
+									<TableCell class="text-xs tabular-nums">{e.birthDates.join(', ') || 'No birth date on list'}</TableCell>
 									<TableCell class="text-right text-sm tabular-nums">{d.hit.nameScore.toFixed(2)}</TableCell>
 									<TableCell><Badge size="sm" variant={hitVariant[d.verdict]}>{HIT_LABEL[d.verdict]}</Badge></TableCell>
 									<TableCell class="text-sm text-pretty whitespace-normal">{d.reasons.join(' ')}</TableCell>
@@ -298,9 +298,9 @@ function downloadMemo() {
 		<aside class="flex flex-col gap-6 lg:sticky lg:top-6">
 			{#if r.livePep}
 				<section class="rounded-xl bg-destructive/8 p-4 text-sm">
-					<h2 class="font-semibold">Live PEP</h2>
+					<h2 class="font-semibold">PEP role (from career)</h2>
 					<p>{r.livePep.title}, {r.livePep.employer}{r.livePep.current ? ' (current)' : ''}</p>
-					<p class="text-muted-foreground">From live career data, not a vendor list.</p>
+					<p class="text-muted-foreground">Found in current career data, before any PEP list has it.</p>
 				</section>
 			{/if}
 
@@ -313,7 +313,7 @@ function downloadMemo() {
 						<p class="text-muted-foreground">{p.location.raw ?? 'Location unknown'}</p>
 					</div>
 					<dl class="grid grid-cols-2 gap-2">
-						<dt class="text-muted-foreground">Match confidence</dt>
+						<dt class="text-muted-foreground">Identity confidence</dt>
 						<dd class="tabular-nums">{p.confidence}</dd>
 						<dt class="text-muted-foreground">Birth year</dt>
 						<dd class="tabular-nums">
