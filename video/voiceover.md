@@ -1,38 +1,50 @@
 # RiskZen demo: voiceover
 
-Video: `out/riskzen-demo.mp4`, 80 seconds, 1920x1080. Read at about 140 words a minute (2.3 words a second); each block fits its window with a breath to spare.
+Video: `out/riskzen-demo.mp4`, 2:57, 1920x1080. Problem, solution, how it works, then the real product. Read at about 140 words a minute (2.3 words a second); each block fits its window with a breath to spare. Earlier cuts: `out/riskzen-demo-v1.mp4` (animated) and `out/riskzen-demo-v2.mp4` (66 seconds).
 
-## 0:00 to 0:05 · Title
-On screen: RiskZen. AML screening that knows who your customer is before it raises an alert.
+## 0:00 to 0:09 · The problem: the obligation
+> Every bank and fintech in India must screen customers against sanctions and PEP lists. RBI KYC rules and PMLA require it.
 
-> RiskZen. AML screening that knows who your customer is.
+## 0:09 to 0:17 · The problem: the flood
+> Name matching floods analysts. One Sergey Ivanov raises sixteen potential matches. Most are false positives.
 
-## 0:05 to 0:12 · The problem
-On screen: A name-only screener raises 16 potential matches for one customer.
+## 0:17 to 0:26 · The problem: by hand
+> Each is cleared by hand. Search the employer, check the age, check the location. Slow, costly, inconsistent.
 
-> One customer, Sergey Ivanov. A name-only screener raises sixteen potential matches. Each is cleared by hand.
+## 0:26 to 0:40 · The solution
+> RiskZen works out who the customer is before it alerts. It discounts namesakes only on hard evidence, weighs adverse media by credibility, rates risk, and screens payees before money moves.
 
-## 0:12 to 0:23 · Identity resolution
-On screen: Crustdata resolves who he is. 12 of 16 are discounted as false positives, with evidence.
+## 0:40 to 0:52 · How it works: five steps
+> Five steps. Matching finds potential matches. Crustdata resolves the identity. Rules discount on hard evidence. News is weighed. Then a risk rating and a decision.
 
-> Crustdata says who he is: a Denver developer, born around 1990, never in public office. Twelve of sixteen are discounted as false positives.
+## 0:52 to 1:00 · Rules decide
+> Rules make every decision. The model only reads articles, and never clears anyone.
 
-## 0:23 to 0:37 · Adverse media
-On screen: Adverse media is weighed, not keyword matched.
+## 1:00 to 1:09 · Where Crustdata comes in
+> Crustdata powers the evidence. Person search and enrich, company identify and enrich, web search, and web fetch.
 
-> News is weighed, not keyword matched. An SFIO case against Razorpay's directors: stage, times role, times source, times corroboration. Point four five. Profiles score zero. So does a namesake's story.
+## 1:09 to 1:13 · Architecture
+> One SvelteKit app on Cloudflare Workers.
 
-## 0:37 to 0:49 · Customer Risk Rating and the memo
-On screen: Every customer gets a Customer Risk Rating, with a source for each factor. Then: Suspicious? The Principal Officer gets a cited memo, not an auto-filed STR.
+## 1:13 to 1:28 · Customers dashboard
+> Here is the product. A name-only screener sent eighty nine potential matches. RiskZen escalated thirteen customers, and discounted forty seven matches as false positives, each with evidence. Every row shows its Customer Risk Rating.
 
-> Every customer gets a Customer Risk Rating, with sources. Mark a case suspicious, and the Principal Officer gets a cited memo.
+## 1:28 to 1:51 · Case: Sergey Ivanov
+> Sergey Ivanov shares his name with sanctioned people. Crustdata resolves him: a software developer at CQG in Denver, born around 1990, with no public office. Each discounted match shows its reason, like a list entry who would have started university at forty nine. Four matches stay open, because the evidence cannot clear them.
 
-## 0:49 to 1:04 · KYB and the payment screening API
-On screen: KYB: every verified director and KMP screened, one decision before money moves.
+## 1:51 to 2:11 · Case: Harshil Mathur
+> Harshil Mathur gets a Customer Risk Rating of high, with sources and an enhanced due diligence checklist. His adverse media counts toward escalation: two major outlets report an SFIO case against the company's directors, and he is named as accused. Profile pieces count for nothing.
 
-> For a company, we screen every verified director and KMP. Paytm's founder matches a PEP, Vijay Sharma; twenty eight years in private roles discount it. The payment screening API answers before money moves.
+## 2:11 to 2:19 · Companies
+> For a company, RiskZen screens every verified director and KMP, and rolls them up to one decision.
 
-## 1:04 to 1:20 · Evals and close
-On screen: Every true match stays a potential match. 9 of 9 labelled cases pass. Then: Rules decide. The LLM reads the news.
+## 2:19 to 2:34 · Razorpay
+> Razorpay is on hold. Each reason has a source: reported proceedings against its directors, and a name-only match on one officer to review. Payment agents get this same answer before money moves.
 
-> Every true match stays open: Modi, Mallya, Dawood. Nine of nine cases pass. Ninety one potential matches became twelve escalations. Rules decide. The LLM reads the news.
+## 2:34 to 2:50 · Myntra
+> Myntra can proceed. Its directors and KMP are clear. A profile claiming to be its CEO, based in Lahore, fails verification, so it is kept out of the decision.
+
+## 2:50 to 2:57 · Close
+On screen: RiskZen. Built with Crustdata, OpenSanctions, MiniMax. github.com/kanakkholwal/riskzen.
+
+> RiskZen. One decision, before money moves. Built with Crustdata, OpenSanctions and MiniMax.

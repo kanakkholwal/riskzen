@@ -130,7 +130,7 @@ async function start() {
 
 	{#if decision}
 		<section class="flex flex-col gap-2 rounded-xl p-5 {decisionStyle[decision.decision]}">
-			<p class="text-sm font-medium tracking-wide uppercase">Counterparty decision</p>
+			<p class="text-sm font-medium tracking-wide uppercase">Payment screening decision</p>
 			<p class="text-3xl font-semibold capitalize">{decision.decision}</p>
 			<ul class="flex flex-col gap-1 text-sm text-foreground">
 				{#each decision.reasons as reason}
